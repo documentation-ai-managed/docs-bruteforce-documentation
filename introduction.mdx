@@ -1,0 +1,114 @@
+---
+title: Introduction to BruteForce Documentation
+description: Discover BruteForce Documentation, your default space for organizing and managing all project documentation with ease and efficiency.
+---
+
+## Overview
+
+BruteForce Documentation provides a centralized platform where you create, organize, and share project documentation. You build structured docs spaces tailored to your team's needs, supporting Markdown, MDX components, and interactive elements. Access your docs at `https://docs.bruteforce.com` after setup.
+
+This default space helps you manage API references, guides, changelogs, and more without external tools.
+
+<Callout kind="info">
+BruteForce handles version control, search, and analytics automatically.
+</Callout>
+
+## Key Benefits
+
+BruteForce streamlines documentation for project teams with powerful features.
+
+<Columns cols={3}>
+  <Card title="Easy Organization" icon="folder-tree" href="#quick-start">
+    Structure content hierarchically with pages, sections, and navigation menus. Drag-and-drop reorganization keeps everything intuitive.
+  </Card>
+  <Card title="Team Collaboration" icon="users" href="/quickstart">
+    Invite team members, set permissions, and track changes in real-time. Review workflows ensure accuracy.
+  </Card>
+  <Card title="Custom Branding" icon="palette" href="#customization">
+    Apply your brand colors like `#3B82F6` and logos for a professional look.
+  </Card>
+</Columns>
+
+## Quick Start Guide
+
+Get your documentation space running in minutes.
+
+<Steps>
+  <Step title="Create Account" icon="user-plus">
+    Sign up at `https://bruteforce.com` with your email. Verify your account to access the dashboard.
+  </Step>
+  <Step title="Set Up Space" icon="plus">
+    From the dashboard, create a new documentation space. Name it "Project Docs" and select MDX support.
+  </Step>
+  <Step title="Add Content" icon="edit-3">
+    Upload your first page or use the editor. Start with Markdown or import from GitHub.
+  </Step>
+  <Step title="Publish" icon="globe">
+    Preview changes, then publish. Share the live URL with your team.
+  </Step>
+</Steps>
+
+## Navigation and Structure
+
+Navigate your docs space efficiently using the sidebar menu. Pin frequently used pages and use search for quick access.
+
+<Tabs>
+  <Tab title="Desktop" icon="monitor">
+    Use the left sidebar for hierarchy. Click breadcrumbs to jump levels.
+  </Tab>
+  <Tab title="Mobile" icon="smartphone">
+    Tap the hamburger menu. Swipe for next/previous pages.
+  </Tab>
+</Tabs>
+
+## Brand Customization Options
+
+Tailor your docs to match your brand.
+
+Customize via the space settings:
+
+<CodeGroup tabs="CSS,JSON">
+  ```css
+  :root {
+    --brand-primary: #3B82F6;
+    --brand-logo: url('/logo.svg');
+  }
+  ```
+  ```json
+  {
+    "theme": {
+      "primaryColor": "#3B82F6",
+      "logoUrl": "https://your-site.com/logo.png"
+    }
+  }
+  ```
+</CodeGroup>
+
+<Expandable title="Advanced Theming" default-open="false">
+
+Override defaults with custom CSS. Target classes like `.navbar` for precise control.
+
+```css
+.navbar {
+  background: linear-gradient(90deg, #3B82F6, #1D4ED8);
+}
+```
+
+</Expandable>
+
+## Next Steps
+
+Dive deeper into BruteForce features.
+
+<Columns cols={2}>
+  <Card title="Quickstart" icon="zap" href="/quickstart">
+    Set up advanced workflows and integrations.
+  </Card>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Secure your docs with API keys and OAuth.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+Explore the [changelog](/changelog) for latest updates. Start editing now to see results instantly.
+</Callout>

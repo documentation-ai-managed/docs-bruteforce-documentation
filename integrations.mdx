@@ -1,0 +1,162 @@
+---
+title: Integrations and Workflows
+description: Extend BruteForce by connecting it with external tools and services to streamline your documentation process.
+---
+
+## Overview
+
+Integrate BruteForce with your favorite tools to automate documentation workflows. Connect version control for automatic syncs, embed dynamic content from third parties, export to multiple formats, and set up webhooks for real-time updates. These integrations help you maintain up-to-date docs without manual effort.
+
+<Columns cols={2}>
+  <Card title="Version Control" icon="git-branch" href="#version-control">
+    Sync changes from GitHub or GitLab automatically.
+  </Card>
+  <Card title="Embed Content" icon="link" href="#embed-content">
+    Pull in videos, forms, and charts seamlessly.
+  </Card>
+  <Card title="Export Formats" icon="download" href="#export-formats">
+    Generate PDFs, HTML, or Markdown exports.
+  </Card>
+  <Card title="Webhooks" icon="zap" href="#webhooks">
+    Trigger actions on doc updates.
+  </Card>
+</Columns>
+
+## Connect to Version Control
+
+Link BruteForce to GitHub or GitLab to auto-import changes from your repo. This keeps your docs in sync with code releases.
+
+<Steps>
+  <Step title="Create Repository Webhook" icon="settings">
+    In your GitHub repo settings, add a webhook pointing to BruteForce.
+
+````bash
+# GitHub webhook URL
+https://api.example.com/v1/repos/{YOUR_REPO_ID}/webhooks
+````
+  </Step>
+  <Step title="Configure Events" icon="list">
+    Select events like `push` and `pull_request`. Add secret `YOUR_WEBHOOK_SECRET`.
+  </Step>
+  <Step title="Test Connection" icon="play">
+    Push a commit and verify sync in BruteForce dashboard.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="GitHub,GitLab">
+````javascript
+// GitHub payload example
+{
+  "ref": "refs/heads/main",
+  "repository": {
+    "full_name": "your-org/bruteforce-docs"
+  }
+}
+````
+````json
+// GitLab payload example
+{
+  "ref": "refs/heads/main",
+  "project": {
+    "path_with_namespace": "your-group/bruteforce-docs"
+  }
+}
+````
+</CodeGroup>
+
+## Embed Third-Party Content
+
+Embed live content from external services directly into your BruteForce pages.
+
+<Tabs>
+  <Tab title="YouTube Video" icon="video">
+    Use the `<Video>` component with embed URLs.
+
+````jsx
+<Video
+  src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+  title="BruteForce Demo"
+  width="560"
+  height="315"
+/>
+````
+  </Tab>
+  <Tab title="Google Form" icon="file-text">
+    Embed forms via `<Iframe>`.
+
+````jsx
+<Iframe
+  src="https://docs.google.com/forms/d/e/YOUR_FORM_ID/viewform"
+  title="Feedback Form"
+  width="100%"
+  height="600"
+/>
+````
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+  Always include `title` attributes for accessibility and use fixed `width`/`height` to prevent layout shifts.
+</Callout>
+
+## Export to Various Formats
+
+Export your BruteForce docs for sharing or archiving.
+
+| Format | Command | Use Case |
+|--------|---------|----------|
+| PDF | `bruteforce export pdf --output docs.pdf` | Printed guides |
+| HTML | `bruteforce export html --output site/` | Static websites |
+| Markdown | `bruteforce export md --output repo/` | Git repos |
+
+<CodeGroup tabs="PDF,HTML">
+````bash
+# PDF export
+bruteforce export pdf --path "/introduction" --output "bruteforce-guide.pdf"
+````
+````bash
+# HTML export
+bruteforce export html --theme "default" --output "./dist/"
+````
+</CodeGroup>
+
+## Webhook Configurations
+
+Set up outgoing webhooks to notify external services on doc changes.
+
+<ParamField header="BruteForce-Signature" param-type="string" required="true">
+  HMAC SHA-256 signature of payload using your secret.
+</ParamField>
+
+<ParamField body="event" param-type="string" required="true">
+  Event type: `doc.updated`, `doc.published`, `page.deleted`.
+</ParamField>
+
+Configure your endpoint to receive payloads from `https://api.example.com/v1/webhooks/outgoing`.
+
+```mermaid
+sequenceDiagram
+  BruteForce->>YourService: POST /webhook
+  YourService->>BruteForce: 200 OK
+  Note right of YourService: Verify signature
+```
+
+<Callout kind="alert">
+  Store webhook secrets securely and validate signatures to prevent unauthorized access.
+</Callout>
+
+<Expandable title="Advanced Webhook Payload" default-open="false">
+
+````json
+{
+  "event": "doc.updated",
+  "doc_id": "12345",
+  "timestamp": "2024-10-15T10:00:00Z",
+  "changes": {
+    "title": "Updated title",
+    "path": "/integrations"
+  }
+}
+````
+
+</Expandable>

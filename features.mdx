@@ -1,0 +1,132 @@
+---
+title: Core Features of BruteForce
+description: Learn about the essential tools in BruteForce for organizing, collaborating, and maintaining project documentation.
+---
+
+## Overview
+
+BruteForce provides powerful tools to structure your documentation, collaborate with teams, manage versions, and find content quickly. You organize docs into intuitive hierarchies, control access precisely, track changes like code, and search efficiently across your workspace.
+
+<Callout kind="info">
+  Start by creating a workspace at `https://dashboard.example.com` to explore these features hands-on.
+</Callout>
+
+## Document Structuring and Hierarchies
+
+Build nested document structures resembling file systems. Create folders, subfolders, and pages with drag-and-drop reorganization. Link pages bidirectionally for seamless navigation.
+
+<Columns cols={3}>
+  <Card title="Folders" icon="folder" href="#folders">
+    Group related docs into collapsible folders.
+  </Card>
+  <Card title="Pages" icon="file-text" href="#pages">
+    Rich pages with MDX support and embeds.
+  </Card>
+  <Card title="Navigation" icon="menu" href="#navigation">
+    Auto-generated sidebar menus.
+  </Card>
+</Columns>
+
+```mermaid
+graph TD
+    A[Workspace] --> B[Docs Folder]
+    B --> C[API Reference]
+    B --> D[Quickstart]
+    C --> E[Endpoints]
+    C --> F[Authentication]
+    D --> G[Installation]
+```
+
+## Collaboration and Permissions
+
+Invite team members and assign granular roles. Control who edits, views, or publishes docs.
+
+<Tabs>
+  <Tab title="Admin" icon="shield">
+    Full access: edit, delete, manage users, publish.
+    
+    | Permission | Allowed |
+    |------------|---------|
+    | Edit      | ✅     |
+    | Delete    | ✅     |
+    | Invite    | ✅     |
+  </Tab>
+  <Tab title="Editor" icon="edit-3">
+    Edit and comment, no user management.
+    
+    - Propose changes via comments
+    - Reorder pages
+    - Cannot publish
+  </Tab>
+  <Tab title="Viewer" icon="eye">
+    Read-only access.
+    
+    - View published docs
+    - No edits or comments
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+  Use role-based permissions to maintain security without slowing workflows.
+</Callout>
+
+## Version Control for Docs
+
+Track changes with built-in version history. Revert edits, compare diffs, and branch docs like Git.
+
+<Steps>
+  <Step title="Create Version" icon="git-branch">
+    Click `Version > New Branch` from any page.
+  </Step>
+  <Step title="Edit and Commit" icon="edit">
+    Make changes and commit with a message.
+  </Step>
+  <Step title="Merge or Revert" icon="git-merge">
+    Review diffs and merge back to main.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="CLI,API">
+  ```bash
+  # Create branch
+  bruteforce branch create feature-login-docs
+  
+  # Commit changes
+  bruteforce commit -m "Add auth section"
+  
+  # Push and merge
+  bruteforce push && bruteforce merge feature-login-docs
+  ```
+  ```javascript
+  // API example
+  await fetch('https://api.example.com/v1/branches', {
+    method: 'POST',
+    headers: { 'Authorization': 'Bearer YOUR_TOKEN' },
+    body: JSON.stringify({ name: 'feature-login-docs' })
+  });
+  ```
+</CodeGroup>
+
+<Expandable title="Advanced Branching" default-open="false">
+  Branch entire workspaces for major releases. Use `{branch: "main"}` in queries to pin versions.
+</Expandable>
+
+## Search and Filtering Capabilities
+
+Search across all docs with full-text indexing. Filter by tags, folders, or last updated.
+
+- **Global Search**: Type keywords to find pages instantly
+- **Advanced Filters**: `tag:api updated>2024-01-01`
+- **Saved Searches**: Pin frequent queries to your sidebar
+
+| Filter Type | Syntax Example | Result |
+|-------------|----------------|--------|
+| Tags       | `tag:feature` | Feature-tagged pages |
+| Date       | `updated>30d`  | Pages updated in last 30 days |
+| Folder     | `folder:api`   | API folder contents |
+
+<Callout kind="success">
+  Pro tip: Combine filters like `tag:bugfix folder:changelog` for precise results.
+</Callout>
+
+Organize your BruteForce workspace today to streamline documentation management.

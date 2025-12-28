@@ -1,0 +1,130 @@
+---
+title: Changelog
+description: Stay updated with the latest releases, features, and improvements in BruteForce Documentation.
+---
+
+## Recent Releases
+
+BruteForce Documentation releases updates regularly to enhance your documentation experience. You receive new features, performance improvements, and bug fixes with each version. Check this page frequently or subscribe to notifications to stay current.
+
+<Callout kind="info">
+  Enable email notifications in your account settings at `https://dashboard.example.com/settings/notifications` to get instant alerts on new releases.
+</Callout>
+
+<Update label="2024-10-15" description="v1.3.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added real-time collaboration editing, allowing multiple team members to edit docs simultaneously.
+- Introduced custom brand color support—set your `{brandColor}` like `#3B82F6` in project settings.
+- New MDX component previews let you test components live before publishing.
+
+## Improvements
+
+- Enhanced search performance by `>40%` for large documentation sites.
+- Updated UI with smoother animations and better mobile responsiveness.
+
+## Bug Fixes
+
+- Fixed parsing errors with nested code blocks in Steps and Tabs components.
+- Resolved anchor link issues in long documents.
+
+</Update>
+
+<Update label="2024-09-25" description="v1.2.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Integrated Mermaid diagram support as secure code blocks—no more JSX parsing errors.
+- Added Update components for streamlined changelog management.
+
+## Bug Fixes
+
+- Corrected special character escaping for `{`, `}`, `<`, `>` in prose text.
+- Patched frontmatter YAML parsing to prevent blank line errors.
+
+## Improvements
+
+- Optimized component rendering speed for pages with 5-8 diverse elements.
+
+</Update>
+
+<Update label="2024-08-10" description="v1.1.0" tags={["breaking", "feature"]}>
+
+## Breaking Changes
+
+- Removed deprecated `<Mermaid>` JSX component—use triple-backtick code blocks only.
+
+## New Features
+
+- Launched core components: Cards, Columns, Steps, Tabs, and Callout.
+- Introduced ParamField and ResponseField for API documentation.
+
+## Improvements
+
+- Standardized attribute syntax with double quotes and PascalCase components.
+
+</Update>
+
+## Upgrade Instructions
+
+Follow these steps to upgrade your BruteForce Documentation instance to the latest version.
+
+<Steps>
+  <Step title="Check Current Version" icon="package">
+    Run the version check command in your project root.
+    
+    <CodeGroup tabs="npm,yarn">
+    ````bash
+    npm list brute-force-docs
+    ````
+    ````bash
+    yarn list brute-force-docs
+    ````
+    </CodeGroup>
+  </Step>
+  
+  <Step title="Update Package" icon="download">
+    Install the latest version.
+    
+    <Tabs>
+      <Tab title="npm" icon="package">
+      ````bash
+      npm install brute-force-docs@latest
+      ````
+      </Tab>
+      <Tab title="yarn" icon="package">
+      ````bash
+      yarn add brute-force-docs@latest
+      ````
+      </Tab>
+    </Tabs>
+  </Step>
+  
+  <Step title="Rebuild Site" icon="rocket">
+    Rebuild and deploy your documentation site.
+    
+    ````bash
+    npm run build
+    npm run deploy
+    ````
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  After upgrading, review your MDX files for deprecated syntax. Test components like Update and Steps to ensure compatibility.
+</Callout>
+
+## Quick Links
+
+<Columns cols={3}>
+  <Card title="Introduction" icon="book-open" href="/introduction">
+    Get started with BruteForce Documentation fundamentals.
+  </Card>
+  <Card title="Quickstart" icon="zap" href="/quickstart">
+    Set up your first documentation site in minutes.
+  </Card>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Secure your docs with API keys and tokens.
+  </Card>
+</Columns>
